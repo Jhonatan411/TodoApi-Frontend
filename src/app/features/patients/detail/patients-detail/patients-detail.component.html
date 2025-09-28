@@ -1,0 +1,11 @@
+<div *ngIf="patient">
+  <h2>{{patient.firstName}} {{patient.lastName}}</h2>
+  <p><strong>Documento:</strong> {{patient.documentType}} {{patient.documentNumber}}</p>
+  <p><strong>Email:</strong> {{patient.email}}</p>
+  <p><strong>Teléfono:</strong> {{patient.phoneNumber}}</p>
+  <p><strong>Fecha Nac.:</strong> {{patient.birthDate | date}}</p>
+  <p><strong>Creado:</strong> {{patient.createdAt | date}}</p>
+
+  <h3>Citas (solo lectura)</h3>
+  <p>En la PRUEBA técnica no había un endpoint de citas. Aquí puedes mostrar la lista si tu backend lo expone. Si no, se deja en blanco o con un placeholder.</p>
+</div>

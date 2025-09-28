@@ -1,0 +1,51 @@
+<p-toast></p-toast>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="p-fluid p-formgrid p-grid">
+    <div class="p-field p-col-6">
+      <label>Tipo Documento</label>
+      <select formControlName="documentType" class="p-inputtext p-component">
+        <option value="">Seleccione</option>
+        <option *ngFor="let t of documentTypes" [value]="t">{{t}}</option>
+      </select>
+      <small *ngIf="form.get('documentType')?.invalid && form.get('documentType')?.touched" class="p-error">Requerido</small>
+    </div>
+    <div class="p-field p-col-6">
+      <label>Número Documento</label>
+      <input pInputText formControlName="documentNumber" />
+      <small *ngIf="form.get('documentNumber')?.invalid && form.get('documentNumber')?.touched" class="p-error">Requerido</small>
+    </div>
+
+    <div class="p-field p-col-6">
+      <label>Nombre</label>
+      <input pInputText formControlName="firstName" />
+      <small *ngIf="form.get('firstName')?.invalid && form.get('firstName')?.touched" class="p-error">Requerido</small>
+    </div>
+
+    <div class="p-field p-col-6">
+      <label>Apellido</label>
+      <input pInputText formControlName="lastName" />
+      <small *ngIf="form.get('lastName')?.invalid && form.get('lastName')?.touched" class="p-error">Requerido</small>
+    </div>
+
+    <div class="p-field p-col-6">
+      <label>Fecha de Nacimiento</label>
+      <p-calendar formControlName="birthDate" dateFormat="yy-mm-dd"></p-calendar>
+      <small *ngIf="form.get('birthDate')?.invalid && form.get('birthDate')?.touched" class="p-error">Requerido</small>
+    </div>
+
+    <div class="p-field p-col-6">
+      <label>Teléfono</label>
+      <input pInputText formControlName="phoneNumber" />
+    </div>
+
+    <div class="p-field p-col-12">
+      <label>Email</label>
+      <input pInputText formControlName="email" />
+    </div>
+
+    <div class="p-field p-col-12" style="text-align:right">
+      <button pButton type="submit" label="Guardar" [disabled]="loading"></button>
+    </div>
+  </div>
+</form>

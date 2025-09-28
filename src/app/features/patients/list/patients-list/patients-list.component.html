@@ -1,0 +1,71 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="p-d-flex p-jc-between p-ai-center p-mb-3">
+  <h2>Pacientes</h2>
+  <button 
+    pButton 
+    type="button" 
+    label="Nuevo Paciente" 
+    icon="pi pi-plus" 
+    class="p-button-success"
+    (click)="create()">
+  </button>
+</div>
+
+<!-- Filtros de texto -->
+<div class="filters p-fluid p-formgrid p-grid">
+  <div class="p-field p-col-6">
+    <label>Nombre</label>
+    <input pInputText type="text" [(ngModel)]="nameFilter" (ngModelChange)="onFilterChange()" placeholder="Buscar por nombre"/>
+  </div>
+  <div class="p-field p-col-4">
+    <label>Documento</label>
+    <input pInputText type="text" [(ngModel)]="documentFilter" (ngModelChange)="onFilterChange()" placeholder="Número exacto"/>
+  </div>
+  <div class="p-field p-col-2" style="display:flex;align-items:end;">
+    <button pButton type="button" label="Exportar CSV" icon="pi pi-file" (click)="exportCsv()"></button>
+  </div>
+</div>
+
+<!-- Filtro por fecha de creación -->
+<div class="filters p-fluid p-formgrid p-grid">
+  <div class="p-field p-col-4">
+    <label>Creado después de</label>
+    <p-calendar [(ngModel)]="createdAfter" dateFormat="yy-mm-dd"></p-calendar>
+  </div>
+  <div class="p-field p-col-2" style="display:flex;align-items:end;">
+    <button pButton type="button" label="Filtrar por Fecha" icon="pi pi-calendar" (click)="filterByDate()"></button>
+  </div>
+</div>
+
+<!-- Tabla de pacientes -->
+<p-table [value]="patients" [lazy]="true" (onLazyLoad)="loadPatients($event)" [paginator]="true"
+         [rows]="pageSize" [totalRecords]="totalRecords" [loading]="loading">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Documento</th>
+      <th>Nombre</th>
+      <th>Apellidos</th>
+      <th>Email</th>
+      <th>Teléfono</th>
+      <th>Creado</th>
+      <th>Acciones</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-p>
+    <tr>
+      <td>{{p.documentType}} {{p.documentNumber}}</td>
+      <td>{{p.firstName}}</td>
+      <td>{{p.lastName}}</td>
+      <td>{{p.email}}</td>
+      <td>{{p.phoneNumber}}</td>
+      <td>{{p.createdAt | date:'short'}}</td>
+      <td>
+        <button pButton type="button" icon="pi pi-eye" class="p-button-text" (click)="view(p)"></button>
+        <button pButton type="button" icon="pi pi-pencil" class="p-button-text" (click)="edit(p)"></button>
+        <button pButton type="button" icon="pi pi-trash" class="p-button-danger" (click)="confirmDelete(p)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
